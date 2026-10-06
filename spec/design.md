@@ -23,6 +23,15 @@ is pushed to the lab by script. Nothing is typed into a console by hand.
   and starts it in Cockpit, on the Services tab.
 - Clients connect through the `mcp-remote` bridge, which needs Node.js 18 or later.
 - pyATS is bundled, so the `send_cli_command` tool can run show commands on routers.
+- The server is based on the open-source `cml-mcp` project; Cisco points to that
+  project's README for the current tool list.
+
+### CONFIRMED: CML 2.10 release notes (Cisco, CML 2.10 Release Notes)
+
+- New API `GET /ai/mcp/configuration` returns the MCP client configuration for AI tools.
+- pyATS credentials can be set per image and per node definition instead of
+  defaulting to cisco/cisco, and generated pyATS testbeds include a per-node
+  enable password.
 
 ### PROPOSED: verify on the target CML 2.10 instance before the first build
 
@@ -31,7 +40,9 @@ is pushed to the lab by script. Nothing is typed into a console by hand.
 | Node definition | `iol-xe` exists and is usable | not yet |
 | Interface names | `Ethernet0/0`, `Ethernet0/1`, ... | not yet |
 | Day-0 file name | `ios_config.txt` | not yet |
-| MCP header names | `X-Authorization` (CML login), `X-PyATS-Authorization` (router login), as in `.mcp.json`, following the upstream `cml-mcp` client instructions | not yet |
+| MCP client config | Matches what `GET /api/v0/ai/mcp/configuration` returns on this instance (new API in CML 2.10, per the 2.10 release notes). `.mcp.json` currently assumes `X-Authorization` (CML login) and `X-PyATS-Authorization` (router login), from the upstream `cml-mcp` client instructions; Cisco's docs do not name the headers | not yet |
+| `send_cli_command` | Listed under the `cml` server in Claude Code's `/mcp`, and `show version` on R1 returns output | not yet |
+| pyATS device login | `send_cli_command` logs in to the routers as `admin`. If it fails on credentials, set the pyATS credentials for the `iol-xe` node definition in CML (per-node-definition pyATS credentials are new in 2.10, per the release notes) | not yet |
 | Link stop behavior | Stopping a link in CML breaks forwarding on it (OSPF detects the loss within the dead interval even if the interface stays up) | not yet |
 
 Record each result here with the date, and fix `scripts/render_lab.py` or

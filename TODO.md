@@ -4,7 +4,10 @@ Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 Check items off with the evidence next to them. Dates are absolute.
 
 ## Phase 0: prerequisites
-- [ ] `virl2-mcp-server` enabled on the CML 2.10 controller; `/mcp` shows the `cml` server connected in Claude Code
+- [ ] `virl2-mcp-server` enabled on the CML 2.10 controller (Cockpit, Services)
+- [ ] `GET /api/v0/ai/mcp/configuration` compared with `.mcp.json`; `.mcp.json` fixed if they differ
+- [ ] `/mcp` in Claude Code shows the `cml` server connected and `send_cli_command` listed
+- [ ] `send_cli_command` runs `show version` on R1 (after the build); if login fails, set pyATS credentials for `iol-xe` in CML
 - [ ] `.lab-creds.env` created from the example; CML login works (`scripts/lablib.py` authenticates)
 - [ ] Verify spec/design.md section 1 items on this instance and record them there
 
