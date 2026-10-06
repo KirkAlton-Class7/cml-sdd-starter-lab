@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1080" viewBox="0 0 1360 1080" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <!-- Starter lab topology: three IOL-XE routers, OSPF area 0. Source: spec/design.md sections 2 to 5. -->
+  <rect width="1360" height="1080" fill="#ffffff"/>
+
+  <!-- links (drawn first so boxes sit on top) -->
+  <line x1="300" y1="610" x2="680" y2="230" stroke="#9a9a9a" stroke-width="5"/>
+  <line x1="1060" y1="610" x2="680" y2="230" stroke="#9a9a9a" stroke-width="5"/>
+  <line x1="300" y1="660" x2="1060" y2="660" stroke="#0e7c6b" stroke-width="8"/>
+
+  <!-- link labels -->
+  <text x="680" y="640" font-size="26" font-weight="bold" text-anchor="middle" fill="#0e5c50">Link 1: direct</text>
+  <text x="680" y="705" font-size="24" text-anchor="middle" fill="#2b7a6e">10.0.13.0/30, cost 10</text>
+  <text x="455" y="400" font-size="26" font-weight="bold" text-anchor="end" fill="#3d3d3d">Link 2</text>
+  <text x="455" y="434" font-size="24" text-anchor="end" fill="#6f6d66">10.0.12.0/30, cost 10</text>
+  <text x="905" y="400" font-size="26" font-weight="bold" text-anchor="start" fill="#3d3d3d">Link 3</text>
+  <text x="905" y="434" font-size="24" text-anchor="start" fill="#6f6d66">10.0.23.0/30, cost 10</text>
+
+  <!-- R2 -->
+  <rect x="500" y="120" width="360" height="115" rx="14" fill="#f0efeb" stroke="#b8b5ad" stroke-width="2.5"/>
+  <text x="680" y="165" font-size="30" font-weight="bold" text-anchor="middle" fill="#3d3d3d">R2</text>
+  <text x="680" y="205" font-size="24" text-anchor="middle" fill="#6f6d66">Transit, Lo0 10.255.0.2</text>
+
+  <!-- R1 -->
+  <rect x="80" y="600" width="360" height="115" rx="14" fill="#e6f4f1" stroke="#0e7c6b" stroke-width="2.5"/>
+  <text x="260" y="645" font-size="30" font-weight="bold" text-anchor="middle" fill="#0e5c50">R1</text>
+  <text x="260" y="685" font-size="24" text-anchor="middle" fill="#2b7a6e">Branch, Lo0 10.255.0.1</text>
+
+  <!-- R3 -->
+  <rect x="920" y="600" width="360" height="115" rx="14" fill="#e6f4f1" stroke="#0e7c6b" stroke-width="2.5"/>
+  <text x="1100" y="645" font-size="30" font-weight="bold" text-anchor="middle" fill="#0e5c50">R3</text>
+  <text x="1100" y="685" font-size="24" text-anchor="middle" fill="#2b7a6e">HQ, Lo0 10.255.0.3</text>
+
+  <!-- notes -->
+  <text x="680" y="815" font-size="24" text-anchor="middle" fill="#6f6d66">OSPF area 0, point-to-point links, hello 1 s, dead 4 s.</text>
+  <text x="680" y="851" font-size="24" text-anchor="middle" fill="#6f6d66">Direct path costs 10; the path through R2 costs 20.</text>
+
+  <!-- legend -->
+  <line x1="190" y1="960" x2="250" y2="960" stroke="#0e7c6b" stroke-width="8"/>
+  <text x="265" y="968" font-size="24" fill="#3d3d3d">Preferred path</text>
+  <line x1="530" y1="960" x2="590" y2="960" stroke="#9a9a9a" stroke-width="5"/>
+  <text x="605" y="968" font-size="24" fill="#3d3d3d">Backup path through R2</text>
+  <rect x="930" y="945" width="30" height="30" rx="5" fill="#e6f4f1" stroke="#0e7c6b" stroke-width="2"/>
+  <text x="975" y="968" font-size="24" fill="#3d3d3d">Endpoints under test</text>
+</svg>

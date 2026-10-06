@@ -16,6 +16,8 @@ Cisco Modeling Labs, and prove it with tests that anyone can re-run.
 
 ## What the network must do
 
+![Starter lab topology](assets/starter-topology.png)
+
 A branch router (**R1**) must reach the HQ router's loopback (**R3**,
 `10.255.0.3`).
 
