@@ -1,0 +1,11 @@
+# credentials and session tokens
+.lab-creds.env
+.cache/
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+# per-instance runtime state written by the scripts
+lab/state/
+lab/topology.exported.yaml
+.DS_Store

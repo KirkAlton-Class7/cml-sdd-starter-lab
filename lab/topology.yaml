@@ -1,0 +1,19 @@
+# Starter lab: topology source of truth.
+# Rendered into CML's native import format by scripts/render_lab.py.
+# Link numbers match the link table in spec/design.md section 3.
+lab:
+  title: SDD-STARTER
+  description: >-
+    Three IOL-XE routers in a triangle running OSPF. The branch (R1) reaches the
+    HQ loopback (R3) over the direct link and reroutes through R2 when it fails.
+    Source: spec/intent.md and spec/design.md.
+
+nodes:
+  R1: {def: iol-xe, ifaces: 2, x: -250, y:  100, tags: [branch], config: configs/routers/R1.cfg}
+  R2: {def: iol-xe, ifaces: 2, x:    0, y: -150, tags: [transit], config: configs/routers/R2.cfg}
+  R3: {def: iol-xe, ifaces: 2, x:  250, y:  100, tags: [hq], config: configs/routers/R3.cfg}
+
+links:
+  - {n: 1, a: "R1:Ethernet0/0", b: "R3:Ethernet0/0"}   # direct path, the one T2 fails
+  - {n: 2, a: "R1:Ethernet0/1", b: "R2:Ethernet0/0"}
+  - {n: 3, a: "R2:Ethernet0/1", b: "R3:Ethernet0/1"}
