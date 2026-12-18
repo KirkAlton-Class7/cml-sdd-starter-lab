@@ -9,3 +9,6 @@ __pycache__/
 lab/state/
 lab/topology.exported.yaml
 .DS_Store
+
+# Build Lambda layer dependencies locally.
+**/terraform/lambda/layers/**/site-packages/
